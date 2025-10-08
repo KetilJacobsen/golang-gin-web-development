@@ -6,15 +6,15 @@ import (
 	"log"
 	"os"
 
+	"github.com/KetilJacobsen/golang-gin-web-development/config"
 	"github.com/jackc/pgx/v5"
 )
 
 var DB *pgx.Conn
 
 func InitDB() {
-	urlExample := "postgres://postgres:adminPassword@localhost:5432/myapp_db?sslmode=disable"
 	var err error
-	DB, err = pgx.Connect(context.Background(), urlExample)
+	DB, err = pgx.Connect(context.Background(), config.Config.DbPath)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Unable to connect to database: %v\n", err)
 		os.Exit(1)

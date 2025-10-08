@@ -1,0 +1,1 @@
+DROP TABLE OF EXISTS tasks
