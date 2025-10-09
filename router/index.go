@@ -19,6 +19,8 @@ func MountRoutes() *gin.Engine {
 	{
 		taskRoutes.POST("/", handlers.SaveTask)
 		taskRoutes.GET("/", handlers.ReadTask)
+		taskRoutes.PATCH("/", handlers.UpdateTask)
+		taskRoutes.DELETE("/:id", handlers.DeleteTask)
 	}
 
 	handler.NoRoute(func(ctx *gin.Context) {
